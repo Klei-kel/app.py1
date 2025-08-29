@@ -1,0 +1,122 @@
+{% extends "layout.html" %}
+
+{% block title %}Início{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="topbar">
+    <div>
+      <h1>Triagem</h1>
+      <p class="muted">Preencha o formulário para adicionar um novo registro.</p>
+      <span class="badge">Logado como: {{ session.username }}</span>
+    </div>
+    <div class="right">
+      <a href="{{ url_for('logout') }}" class="btn ghost">Sair</a>
+    </div>
+  </div>
+
+  <div id="screen-form">
+    <form id="formTriagem" method="POST" action="{{ url_for('novo_registro') }}">
+      
+      <label>Tipo de Questionário</label>
+      <div class="flex">
+          <label><input type="radio" name="tipo" value="Adulto" checked onchange="toggleResponsavel()"> Adulto</label>
+          <label><input type="radio" name="tipo" value="Criança" onchange="toggleResponsavel()"> Criança</label>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" required />
+        </div>
+        <div>
+          <label for="idade">Idade</label>
+          <input id="idade" name="idade" type="number" min="0" required />
+        </div>
+      </div>
+
+      <div id="responsavelWrap" class="hidden">
+        <label for="responsavel">Responsável</label>
+        <input id="responsavel" name="responsavel" />
+      </div>
+
+      <label for="queixa">Queixa Principal</label>
+      <textarea id="queixa" name="queixa" required></textarea>
+
+      <div class="row">
+        <div>
+          <label for="tempo">Tempo de Sintomas</label>
+          <input id="tempo" name="tempo" placeholder="Ex.: 3 dias, 2 semanas" />
+        </div>
+        <div>
+          <label for="sintomas">Sintomas Graves?</label>
+          <input id="sintomas" name="sintomas" placeholder="Ex.: febre alta, vômitos, sonolência" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="doencas">Doenças crônicas/diagnosticadas</label>
+          <input id="doencas" name="doencas" />
+        </div>
+        <div>
+          <label for="medicamentos">Medicamentos</label>
+          <input id="medicamentos" name="medicamentos" />
+        </div>
+      </div>
+
+      <label for="alergias">Alergias</label>
+      <input id="alergias" name="alergias" />
+
+      <div class="space"></div>
+      <button type="submit" class="btn brand">Salvar registro</button>
+    </form>
+  </div>
+  
+  <div class="space"></div>
+
+  <div id="screen-registros">
+    <h2>Registros Salvos</h2>
+    {% if registros %}
+    <div id="tableWrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Nome</th>
+            <th>Idade</th>
+            <th>Responsável</th>
+            <th>Queixa Principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in registros %}
+          <tr>
+            <td>{{ r.Tipo }}</td>
+            <td>{{ r.Nome }}</td>
+            <td>{{ r.Idade }}</td>
+            <td>{{ r.Responsavel }}</td>
+            <td>{{ r['Queixa Principal'] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="muted">Nenhum registro salvo ainda.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function toggleResponsavel() {
+    const tipo = document.querySelector('input[name="tipo"]:checked').value;
+    const responsavelWrap = document.getElementById('responsavelWrap');
+    responsavelWrap.classList.toggle('hidden', tipo !== 'Criança');
+  }
+  // Garante que o campo apareça ou não no carregamento inicial da página
+  document.addEventListener('DOMContentLoaded', toggleResponsavel);
+</script>
+{% endblock %}

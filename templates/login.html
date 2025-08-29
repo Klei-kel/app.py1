@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}Acesso{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1>Triagem — Acesso</h1>
+  <p class="muted">Faça login para iniciar um novo registro de triagem.</p>
+  
+  <form method="POST" action="{{ url_for('login') }}">
+    <div class="row">
+      <div>
+        <label for="username">Usuário</label>
+        <input id="username" name="username" placeholder="Cleyton, Fernanda, Beatriz ou Caio..." required />
+      </div>
+      <div>
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" placeholder="12345" required />
+      </div>
+    </div>
+    <div class="space"></div>
+    <button type="submit" class="btn brand">Entrar</button>
+  </form>
+</div>
+{% endblock %}
